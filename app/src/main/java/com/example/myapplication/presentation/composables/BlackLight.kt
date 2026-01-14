@@ -33,6 +33,10 @@ fun BlackLight(modifier: Modifier) {
     val viewModel: BlackLightViewModel = viewModel()
     val screenState by viewModel.screenState.observeAsState()
 
+    LaunchedEffect(Unit) {
+        viewModel.init()
+    }
+
     val colorMap: Map<ColorEntity, Long> = mapOf(
         ColorEntity.RED to 0xFFF57C00,
         ColorEntity.BLUE to 0xFF64B5F6,

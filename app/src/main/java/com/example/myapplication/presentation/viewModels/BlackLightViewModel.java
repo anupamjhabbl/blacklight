@@ -21,7 +21,7 @@ public class BlackLightViewModel extends ViewModel {
     }
     private final CompositeDisposable disposables = new CompositeDisposable();
     private boolean userInteraction = true;
-    public BlackLightViewModel() {
+    public void init() {
         disposables.add(
                 Observable.concat(
                                 Observable.just(0L),
@@ -54,6 +54,7 @@ public class BlackLightViewModel extends ViewModel {
             current.increaseScore();
             updateScreenState();
         } else {
+            disposables.clear();
             current.setGameOver(true);
             updateScreenState();
         }
@@ -82,5 +83,6 @@ public class BlackLightViewModel extends ViewModel {
         if (current == null) return;
         BlackLightScreenState newState = new BlackLightScreenState();
         _screenState.setValue(newState);
+        init();
     }
 }
